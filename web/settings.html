@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Platform — Settings</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <span>SupportHQ</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Dashboard
+                </a>
+                <a href="/chats" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Inbox
+                </a>
+                <a href="/settings" class="nav-item active">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="avatar avatar-sm">?</div>
+                <div style="flex:1; min-width:0;">
+                    <div class="user-name" style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Loading...</div>
+                    <div class="user-role" style="font-size:11px; color:var(--text-tertiary);"></div>
+                </div>
+                <button class="btn-icon" onclick="App.toggleTheme()" title="Toggle Theme" id="themeToggleBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button class="btn-icon" onclick="Auth.logout()" title="Logout">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-workspace">
+            <div class="page-content">
+                <div style="max-width: 900px; margin: 0 auto; width: 100%;">
+                    <header style="margin-bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <h1 style="margin-bottom: 0;">Settings</h1>
+                        <p class="text-muted">Manage your platform configuration</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <!-- Bot Switcher -->
+                        <select id="botSelect" onchange="window.switchBot(this.value)" class="input" style="width: auto; min-width: 160px;">
+                            <option value="1">Primary Bot</option>
+                        </select>
+                        <button onclick="openAddBotModal()" class="btn btn-primary" data-admin-only>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add Bot
+                        </button>
+                    </div>
+                </header>
+
+                <!-- FAQ -->
+                <div class="settings-section" data-admin-only>
+                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        FAQ Text
+                    </h3>
+                    <div class="glass-panel" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label class="input-label">Text shown when a user clicks the "FAQ" button</label>
+                            <textarea id="faqText" class="input" placeholder="Enter FAQ text..." style="min-height: 150px; font-family: monospace; line-height: 1.6;"></textarea>
+                            <span class="text-small" style="margin-top: 8px;">You can use HTML tags here (e.g., &lt;b&gt;bold&lt;/b&gt;, &lt;i&gt;italic&lt;/i&gt;, &lt;a href="..."&gt;link&lt;/a&gt;).</span>
+                        </div>
+                        <div style="text-align: right;">
+                            <button class="btn btn-primary" onclick="App.saveFaq()">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bayramlar -->
+                <div class="settings-section" data-admin-only>
+                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Holidays
+                    </h3>
+                    <div class="glass-panel" style="margin-bottom: 24px; overflow: hidden;">
+                        <table class="settings-table">
+                            <thead>
+                                <tr><th>Date</th><th>Name</th><th style="width: 80px; text-align: right;">Action</th></tr>
+                            </thead>
+                            <tbody id="holidaysList"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="glass-panel" style="padding: 24px;">
+                        <h4 style="margin-bottom: 16px; font-size: 14px; color: var(--text-primary);">Add new holiday</h4>
+                        <div style="display: flex; gap: 16px; align-items: flex-end;">
+                            <div class="input-group" style="margin-bottom: 0;">
+                                <label class="input-label">Date</label>
+                                <input type="date" id="holidayDate" class="input">
+                            </div>
+                            <div class="input-group" style="margin-bottom: 0; flex: 1;">
+                                <label class="input-label">Holiday name</label>
+                                <input type="text" id="holidayName" class="input" placeholder="e.g., New Year">
+                            </div>
+                            <button class="btn btn-primary" onclick="App.addHoliday()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tayyor javoblar -->
+                <div class="settings-section" data-admin-only>
+                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        Canned Responses
+                    </h3>
+                    <div class="glass-panel" style="margin-bottom: 24px; overflow: hidden;">
+                        <table class="settings-table">
+                            <thead>
+                                <tr><th>Name</th><th>Text</th><th>Category</th><th style="width: 80px; text-align: right;">Action</th></tr>
+                            </thead>
+                            <tbody id="cannedList"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="glass-panel" style="padding: 24px;">
+                        <h4 style="margin-bottom: 16px; font-size: 14px; color: var(--text-primary);">Add new response</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div class="input-group">
+                                <label class="input-label">Short name</label>
+                                <input type="text" id="cannedTitle" class="input" placeholder="e.g., Hello">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Category</label>
+                                <input type="text" id="cannedCategory" class="input" placeholder="Optional">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Response text</label>
+                            <textarea id="cannedText" class="input" placeholder="Enter the full response text..." style="min-height: 100px; resize: vertical;"></textarea>
+                        </div>
+                        <div style="text-align: right; margin-top: 16px;">
+                            <button class="btn btn-primary" onclick="App.addCanned()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operatorlar va Bot Biriktirish (faqat admin) -->
+                <div class="settings-section" data-admin-only>
+                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Operators & Bot Assignments
+                    </h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 13px;">
+                        Manage operators and assign specific bots to them. First-time login requires them to set their password.
+                    </p>
+                    
+                    <div class="glass-panel" style="padding: 24px; margin-bottom: 24px;">
+                        <h4 style="margin-bottom: 16px; font-size: 14px; color: var(--text-primary);">Add new operator</h4>
+                        <div style="display: flex; gap: 16px; align-items: flex-end;">
+                            <div class="input-group" style="margin-bottom: 0; flex: 1;">
+                                <label class="input-label">Username</label>
+                                <input type="text" id="newOperatorUsername" class="input" placeholder="e.g., john_doe">
+                            </div>
+                            <div class="input-group" style="margin-bottom: 0; flex: 1;">
+                                <label class="input-label">Full Name</label>
+                                <input type="text" id="newOperatorName" class="input" placeholder="e.g., John Doe">
+                            </div>
+                            <button class="btn btn-primary" onclick="App.addOperator()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Operator
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel" style="overflow: visible;">
+                        <table class="settings-table" style="overflow: visible;">
+                            <thead>
+                                <tr><th>Operator</th><th>Name</th><th>Role</th><th>Last login</th><th>Assigned Bots</th></tr>
+                            </thead>
+                            <tbody id="operatorsList"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Xavfsizlik (2FA) (Barcha foydalanuvchilar uchun) -->
+                <div class="settings-section">
+                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Security (2FA)
+                    </h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 13px;">
+                        Protect your account with Two-Factor Authentication using Google Authenticator or similar apps.
+                    </p>
+                    
+                    <div class="glass-panel" style="padding: 24px;">
+                        <div id="2faStatus" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                            <span class="badge secondary" id="2faBadge" style="font-size: 14px; padding: 4px 8px;">Status: Checking...</span>
+                        </div>
+                        
+                        <!-- 2FA Yoqish/O'chirish tugmalari -->
+                        <div id="2faActions">
+                            <button class="btn btn-primary" id="enable2FABtn" onclick="App.start2FASetup()" style="display: none;">Enable 2FA</button>
+                            <button class="btn btn-danger" id="disable2FABtn" onclick="App.disable2FA()" style="display: none;">Disable 2FA</button>
+                        </div>
+
+                        <!-- 2FA Setup Formasi (faqat yoqish jarayonida ko'rinadi) -->
+                        <div id="2faSetupContainer" style="display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+                            <h4 style="margin-bottom: 12px; color: var(--text-primary);">Scan this QR Code</h4>
+                            <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 16px;">
+                                Open Google Authenticator on your phone, tap "+", and scan the QR code below. Then enter the 6-digit code.
+                            </p>
+                            <img id="2faQrImage" src="" alt="QR Code" style="max-width: 200px; border-radius: 8px; margin-bottom: 16px; background: white; padding: 10px;">
+                            
+                            <div style="display: flex; gap: 12px; max-width: 300px;">
+                                <input type="text" id="2faVerifyCode" class="input" placeholder="6-digit code" maxlength="6" style="flex: 1;">
+                                <button class="btn btn-primary" onclick="App.confirm2FASetup()">Verify & Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="/dashboard" class="mobile-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                Dashboard
+            </a>
+            <a href="/chats" class="mobile-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Inbox
+            </a>
+            <a href="/settings" class="mobile-nav-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Settings
+            </a>
+        </nav>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/websocket.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        (async () => {
+            const user = await Auth.protectPage();
+            if (user) await App.initSettings();
+        })();
+    </script>
+    <!-- Add Bot Modal -->
+    <!-- Add Bot Modal -->
+    <div class="modal-overlay" id="addBotModal" onclick="closeAddBotModal()" style="display: none;">
+        <div class="modal glass-panel" onclick="event.stopPropagation()" style="max-width: 500px; margin: auto; padding: 24px;">
+            <h2 style="margin-bottom: 24px;">Add New Bot</h2>
+            <div>
+                <div class="input-group">
+                    <label class="input-label">Bot Name</label>
+                    <input type="text" id="newBotName" class="input" placeholder="Customer Support Bot">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">API Token</label>
+                    <input type="text" id="newBotToken" class="input" placeholder="123456789:ABCDefgh...">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Group ID (For Logs)</label>
+                    <input type="number" id="newBotGroupId" class="input" placeholder="-100123456789">
+                </div>
+            </div>
+            <div style="margin-top: 32px; display: flex; gap: 12px; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeAddBotModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitNewBot()">Connect Bot</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

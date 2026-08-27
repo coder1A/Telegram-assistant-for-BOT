@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Platform — Login</title>
+    <meta name="description" content="Telegram Support Platform — operator panel">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+            </div>
+            <h1>Welcome Back</h1>
+            <p>Sign in to manage your Telegram support operations</p>
+
+            <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();" style="display: flex; flex-direction: column; gap: 16px; width: 100%; margin-top: 16px;">
+                <div class="input-group" id="usernameGroup" style="text-align: left; margin-bottom: 0;">
+                    <label class="input-label" for="username">Username</label>
+                    <input type="text" id="username" class="input" placeholder="Enter username" required>
+                </div>
+                <div class="input-group" id="passwordGroup" style="text-align: left; margin-bottom: 0;">
+                    <label class="input-label" for="password">Password</label>
+                    <input type="password" id="password" class="input" placeholder="Enter password" required>
+                </div>
+                
+                <div class="input-group" id="totpGroup" style="text-align: left; margin-bottom: 0; display: none;">
+                    <label class="input-label" for="totp_code">Authenticator Code (2FA)</label>
+                    <input type="text" id="totp_code" class="input" placeholder="Enter 6-digit code">
+                </div>
+                
+                <p id="firstTimeHint" style="font-size: 12px; color: var(--text-tertiary); text-align: left; margin: 0; line-height: 1.4;">
+                    * First time logging in? The password you enter will be saved securely as your permanent password.
+                </p>
+
+                <div class="login-error" id="loginError" style="margin-top: 8px;"></div>
+
+                <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; justify-content: center;">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/websocket.js"></script>
+    <script>
+        async function init() {
+            // Agar allaqachon autentifikatsiya qilingan bo'lsa — dashboard'ga o'tish
+            const user = await Auth.checkAuth();
+            if (user) {
+                window.location.href = '/dashboard';
+                return;
+            }
+        }
+
+        async function handleLogin() {
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const totpInput = document.getElementById('totp_code');
+            const btn = document.getElementById('loginBtn');
+            const errorDiv = document.getElementById('loginError');
+            
+            btn.disabled = true;
+            btn.innerHTML = 'Signing in...';
+            errorDiv.textContent = '';
+            errorDiv.style.display = 'none';
+
+            try {
+                const success = await Auth.login(usernameInput.value, passwordInput.value, totpInput.value);
+                if (success === 'REQUIRE_2FA') {
+                    // Hide other fields, show TOTP
+                    document.getElementById('usernameGroup').style.display = 'none';
+                    document.getElementById('passwordGroup').style.display = 'none';
+                    document.getElementById('firstTimeHint').style.display = 'none';
+                    document.getElementById('totpGroup').style.display = 'block';
+                    totpInput.focus();
+                } else if (success) {
+                    window.location.href = '/dashboard';
+                }
+            } catch (e) {
+                errorDiv.textContent = e.message || 'Login failed';
+                errorDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Sign In';
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Support Bot API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/supportbot
+ExecStart=/opt/supportbot/venv/bin/python server.py
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/supportbot/.env
+
+[Install]
+WantedBy=multi-user.target

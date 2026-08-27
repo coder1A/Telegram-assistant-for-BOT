@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Database
+*.db
+*.sqlite3
+*.db-journal
+
+# Secrets & Configs
+appsettings.json
+.appsettings.js
+
+# Build & Deploy
+publish.zip
+publish_backend/
+publish_frontend/
+test_unzip/
+*.log
+
+# Git
+.git/

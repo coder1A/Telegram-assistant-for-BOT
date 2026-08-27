@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: supportbot-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./bot_database.db:/app/bot_database.db
+      - ./.env:/app/.env
+    env_file:
+      - .env
+    environment:
+      - WEB_HOST=0.0.0.0
+      - WEB_PORT=8000
