@@ -1,127 +1,101 @@
-# 🤖 Telegram Support Bot
+<div align="center">
+  <h1>🤖 Telegram Support Assistant Bot</h1>
+  <p><strong>A Next-Generation, Open-Source Support Platform for Telegram Communities</strong></p>
+  
+  <p>
+    <a href="https://github.com/coder1A/Telegram-assistant-for-BOT/stargazers"><img src="https://img.shields.io/github/stars/coder1A/Telegram-assistant-for-BOT?style=for-the-badge&color=yellow" alt="Stars"></a>
+    <a href="https://github.com/coder1A/Telegram-assistant-for-BOT/network/members"><img src="https://img.shields.io/github/forks/coder1A/Telegram-assistant-for-BOT?style=for-the-badge&color=blue" alt="Forks"></a>
+    <a href="https://github.com/coder1A/Telegram-assistant-for-BOT/issues"><img src="https://img.shields.io/github/issues/coder1A/Telegram-assistant-for-BOT?style=for-the-badge&color=red" alt="Issues"></a>
+    <img src="https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+    <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI">
+  </p>
+</div>
 
-Telegram yordamchi bot — mijozlar botga yozadi, operatorlar guruhda jamoaviy javob beradi.
+---
 
-## ✨ Imkoniyatlari
+## 🌟 Why Choose This Support Bot?
 
-- 📋 **FAQ tugmasi** — Ko'p beriladigan savollarga avtomatik javob
-- 💬 **Operatorga ulanish** — Mijoz operatorlar bilan chat boshlaydi
-- 📂 **Forum Topics** — Har bir mijoz uchun alohida mavzu (tartibli)
-- 👥 **Ko'p operatorli** — 2-3+ operator jamoaviy ishlaydi
-- ⏰ **Ish vaqti nazorati** — Dush–Juma, 09:00–18:00
-- 📅 **Bayram kunlari** — Bayramlarda avtomatik ogohlantirish
-- 📎 **Media qo'llab-quvvatlash** — Matn, rasm, video, fayl, ovozli xabar
+Tired of chaotic customer support in Telegram? Say hello to **Telegram Support Assistant Bot** – the ultimate tool that bridges the gap between your users and your support team, directly inside Telegram!
 
-## 🚀 O'rnatish
+Instead of managing hundreds of private messages, this bot creates a **dedicated Forum Topic** for every single user inside a private staff group. Your operators can collaborate, discuss, and reply to customers seamlessly without ever leaving Telegram!
 
-### 1. Python kutubxonalarini o'rnatish
+### 🔥 Killer Features
 
+- 💬 **1-on-1 Dedicated Topics:** Every user gets their own private "room" (Topic) in your staff group.
+- 👥 **Team Collaboration:** Multiple operators can view and reply to the same user. No more "Who is talking to this client?" confusion.
+- ⚡ **Auto-FAQ System:** Reduce server load! Bot automatically answers the most common questions before they even reach a human.
+- ⏰ **Smart Working Hours:** Define your business hours (e.g., Mon-Fri, 9 AM - 6 PM). The bot will automatically notify users if they write during off-hours.
+- 🏖️ **Holiday Mode:** Built-in holiday management. Customers are instantly informed if your team is out celebrating!
+- 📎 **Full Media Support:** Send and receive Text, Photos, Videos, Voice Messages, and Documents flawlessly.
+- 🔐 **Enterprise-Grade Security:** Includes a fully-featured Admin Web Panel built with **FastAPI**, featuring JWT authentication and **Two-Factor Authentication (2FA)**.
+
+---
+
+## 🚀 Quick Start Guide
+
+### 1. Prerequisites
+- Python 3.10+
+- A Telegram Bot Token from [@BotFather](https://t.me/BotFather)
+- A Telegram Group with **Topics (Forums)** enabled.
+
+### 2. Installation
+Clone the repository and install dependencies:
 ```bash
+git clone https://github.com/coder1A/Telegram-assistant-for-BOT.git
+cd Telegram-assistant-for-BOT
 pip install -r requirements.txt
 ```
 
-### 2. Bot yaratish
-
-1. Telegramda [@BotFather](https://t.me/BotFather) ga kiring
-2. `/newbot` buyrug'ini yuboring
-3. Bot nomini va username'ini kiriting
-4. Olingan **API Token** ni ko'chirib oling
-
-### 3. Forum guruh yaratish
-
-1. Telegramda yangi **guruh** oching
-2. Guruh sozlamalaridan → **Topics (Mavzular)** ni yoqing
-3. Botni guruhga qo'shing va **admin** qiling (xabar yuborish, mavzu boshqarish huquqlari kerak)
-4. Barcha operatorlarni guruhga qo'shing
-
-### 4. Guruh ID sini olish
-
-Botni guruhga qo'shganingizdan keyin, guruhda biror xabar yozing. 
-Keyin brauzerda quyidagi havolani oching (TOKEN ni almashtiring):
-
-```
-https://api.telegram.org/bot<TOKEN>/getUpdates
-```
-
-Javobda `"chat": {"id": -100xxxxxxxxxx}` ko'rinishida guruh ID si bo'ladi.
-
-### 5. .env faylini yaratish
-
-`.env.example` faylini `.env` deb nusxalab, qiymatlarini kiriting:
-
+### 3. Configuration
+Duplicate the example environment file and fill in your details:
 ```bash
-copy .env.example .env
+cp .env.example .env
 ```
+Inside `.env`, set your `BOT_TOKEN` and your Staff `GROUP_ID` (where topics will be created).
 
-`.env` faylini oching va to'ldiring:
-```env
-BOT_TOKEN=1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ
-GROUP_ID=-1001234567890
-```
-
-### 6. Botni ishga tushirish
-
+### 4. Run the Platform
+Start the bot and the Web API simultaneously:
 ```bash
-python bot.py
+python server.py
+```
+*Your bot is now live, and the Web Panel is accessible at `http://localhost:8000`!*
+
+---
+
+## 🎮 Operator Commands (In-Group)
+Your team can control the bot directly from the Telegram Staff Group:
+
+| Command | Action | Example |
+|---|---|---|
+| `/set_faq <text>` | Updates the automated FAQ response. | `/set_faq We are open 9-6!` |
+| `/add_holiday <date> <name>` | Registers a new holiday. | `/add_holiday 2026-01-01 New Year` |
+| `/holidays` | Lists all upcoming holidays. | `/holidays` |
+| `/stats` | Shows live system statistics. | `/stats` |
+| `/close` | Closes a user's ticket/topic. | `/close` (Inside a topic) |
+
+---
+
+## 🏗️ Architecture Under the Hood
+
+Built with a robust, modern tech stack designed to scale:
+- **Telegram Interface:** `python-telegram-bot` (v20+ Async)
+- **Web Panel & API:** `FastAPI` (Blazing fast, ASGI)
+- **Database:** `aiosqlite` (Fully asynchronous SQLite operations)
+- **Security:** `PyJWT` for session tokens, `pyotp` for 2FA integration.
+
+```text
+User ➔ Bot ➔ SQLite Database ➔ FastAPI WebSocket ➔ Web Dashboard
+  ↑                               ↓
+   `-- Telegram Forum Topic ⟵ Operator
 ```
 
-## 📋 Admin Buyruqlari
+---
 
-Bu buyruqlar **faqat operatorlar guruhida** ishlaydi:
+## 🤝 Contributing
 
-| Buyruq | Tavsif | Misol |
-|--------|--------|-------|
-| `/set_faq <matn>` | FAQ matnini o'zgartirish | `/set_faq Bizning ish vaqtimiz 9-18` |
-| `/add_holiday <sana> <nom>` | Bayram kuni qo'shish | `/add_holiday 2026-03-21 Navro'z` |
-| `/remove_holiday <sana>` | Bayram kunini o'chirish | `/remove_holiday 2026-03-21` |
-| `/holidays` | Bayram kunlari ro'yxati | `/holidays` |
-| `/stats` | Bot statistikasi | `/stats` |
-| `/close` | Joriy murojaatni yopish | Topic ichida `/close` |
+We welcome contributions! Have an idea? Found a bug? 
+Feel free to open an **Issue** or submit a **Pull Request**. Let's build the best Telegram Support platform together!
 
-## 📁 Loyiha tuzilmasi
+## 📜 License
 
-```
-Telegram asistant/
-├── bot.py                    # Asosiy ishga tushirish fayli
-├── config.py                 # Barcha sozlamalar
-├── database.py               # SQLite bilan ishlash
-├── handlers/
-│   ├── __init__.py
-│   ├── start.py              # /start va tugmalar
-│   ├── faq.py                # FAQ tugmasi
-│   ├── user_message.py       # Mijoz → Guruh
-│   └── admin_reply.py        # Operator → Mijoz + buyruqlar
-├── utils/
-│   ├── __init__.py
-│   ├── working_hours.py      # Ish vaqti tekshiruvi
-│   └── helpers.py            # Yordamchi funksiyalar
-├── requirements.txt          # Kutubxonalar
-├── .env.example              # Env namunasi
-└── README.md                 # Shu fayl
-```
-
-## 🔄 Ishlash tartibi
-
-```
-Mijoz → /start → [FAQ] yoki [Operatorga ulanish]
-                         ↓
-              Xabar yozadi → Bot guruhga yuboradi (Topic ichiga)
-                         ↓
-              Operator Topic'da javob yozadi
-                         ↓
-              Bot javobni mijozga yuboradi
-```
-
-## ⚙️ Sozlamalarni o'zgartirish
-
-`config.py` faylidagi asosiy sozlamalar:
-
-- `WORK_START_HOUR` — Ish boshlanish soati (standart: 9)
-- `WORK_END_HOUR` — Ish tugash soati (standart: 18)
-- `WORK_DAYS` — Ish kunlari (standart: Dush–Juma)
-- `TIMEZONE` — Vaqt zonasi (standart: Asia/Tashkent)
-- Barcha xabar matnlari `MSG_*` o'zgaruvchilarida
-
-## 📝 Litsenziya
-
-Bepul foydalanish uchun.
+This project is open-source and available under the **MIT License**. Use it, modify it, and scale your community!
