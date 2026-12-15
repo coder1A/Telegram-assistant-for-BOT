@@ -29,21 +29,19 @@ else
     cd "$APP_DIR"
 fi
 
-# 2. Virtual environment
-if [ ! -d "$APP_DIR/venv" ]; then
-    echo ">>> Virtual environment yaratilmoqda..."
-    python3 -m venv "$APP_DIR/venv"
-fi
+# 2. Build (serverda .NET SDK 9 va Node.js 22+ o'rnatilgan bo'lishi kerak)
+echo ">>> React panel yig'ilmoqda..."
+(cd "$APP_DIR/frontend" && npm ci && npm run build)
 
-echo ">>> Dependencylar o'rnatilmoqda..."
-"$APP_DIR/venv/bin/pip" install --upgrade pip
-"$APP_DIR/venv/bin/pip" install -r "$APP_DIR/requirements.txt"
+echo ">>> Backend yig'ilmoqda..."
+sudo systemctl stop supportbot 2>/dev/null || true
+dotnet publish "$APP_DIR/backend" -c Release -o "$APP_DIR/publish_backend"
 
 # 3. .env tekshirish
 if [ ! -f "$APP_DIR/.env" ]; then
     echo ">>> .env fayl topilmadi! .env.example dan nusxa olinmoqda..."
     cp "$APP_DIR/.env.example" "$APP_DIR/.env"
-    echo "!!! MUHIM: $APP_DIR/.env faylni to'ldiring (BOT_TOKEN, GROUP_ID, SECRET_KEY)"
+    echo "!!! MUHIM: $APP_DIR/.env faylni to'ldiring (BOT_TOKEN, GROUP_ID, JWT_SECRET)"
 fi
 
 # 4. Systemd service o'rnatish

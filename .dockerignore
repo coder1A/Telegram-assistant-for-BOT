@@ -1,5 +1,7 @@
-__pycache__/
-*.pyc
+**/bin/
+**/obj/
+**/node_modules/
+frontend/dist/
 .env
 bot_database.db
 *.db-journal

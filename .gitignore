@@ -1,10 +1,11 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-venv/
-env/
+# Environment
 .env
+
+# .NET & Node
+bin/
+obj/
+node_modules/
+frontend/dist/
 
 # Database
 *.db
